@@ -1,0 +1,48 @@
+# MedInsight — local Docker Compose stack
+# Usage: docker compose up --build
+# All services run without any cloud dependency.
+version: "3.9"
+
+services:
+  # ── Backend API ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medinsight-api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - ASYNC_DATABASE_URL=sqlite+aiosqlite:///./medinsight.db
+      - DATABASE_URL=sqlite:///./medinsight.db
+      - CHROMA_PERSIST_DIR=/app/chroma_db
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production-32chars}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - backend_data:/app/chroma_db   # persist vector store
+      - ./backend/medinsight.db:/app/medinsight.db  # persist SQLite
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # ── Frontend ─────────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: medinsight-ui
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  backend_data:
