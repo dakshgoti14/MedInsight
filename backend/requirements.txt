@@ -1,0 +1,47 @@
+# Core Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# Database
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+aiosqlite>=0.20.0        # Async SQLite driver
+
+# Pydantic / Settings
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+pydantic[email]>=2.0.0   # email-validator included
+
+# Authentication
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.9  # For OAuth2 form data
+
+# AI / LangChain (1.x)
+langchain>=1.0.0
+langchain-core>=1.0.0
+langchain-openai>=1.0.0
+langchain-google-genai>=2.0.0  # Google Gemini (free tier)
+langchain-text-splitters>=0.3.0
+langchain-chroma>=0.2.0  # Local vector store (no server needed)
+chromadb>=0.6.0          # Embedded vector database
+
+# WebSockets
+websockets>=12.0
+
+# Rate Limiting
+slowapi>=0.1.9
+
+# HTTP Client (for health checks)
+httpx>=0.27.0
+
+# Logging / Monitoring
+python-json-logger>=2.0.7
+
+# Document parsing (for report upload feature)
+pypdf>=4.0.0           # PDF text extraction
+python-docx>=1.1.0     # DOCX text extraction
+
+# Optional: PostgreSQL (uncomment for production)
+# asyncpg>=0.29.0
+# psycopg[binary]>=3.1.0
