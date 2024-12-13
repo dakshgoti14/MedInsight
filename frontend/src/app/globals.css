@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Reusable form input utility used across all modal forms */
+.input-field {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #1e293b;
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+  background: white;
+}
+.input-field:focus {
+  box-shadow: 0 0 0 2px #6366f1;
+  border-color: transparent;
+}
+
+/* Slim scrollbar in panels */
+* { scrollbar-width: thin; scrollbar-color: #e2e8f0 transparent; }
+
+/* Line clamp */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Mobile sidebar slide-in */
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide { scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* Mobile spacing helper — pushes content past hamburger button */
+@media (max-width: 767px) {
+  main { padding-top: 0; }
+  header { padding-left: 3.5rem !important; }
+}
